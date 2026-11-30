@@ -195,8 +195,8 @@ header.top{position:relative}
     <a href="#problem">1 · The problem: apps don’t talk</a><a href="#spaghetti">2 · Spaghetti vs a hub</a><a href="#what">3 · So what is OIC?</a><a href="#day">4 · A day in the life of OIC</a>
     <a href="#words">5 · The 8 words of OIC</a><a href="#flow">6 · One integration, step by step</a><a href="#cloud">7 · Where OIC lives: OCI</a><a href="#inside">8 · What’s inside the box</a>
     <a href="#editions">9 · Editions &amp; billing</a><a href="#roles">10 · Who can do what: roles</a><a href="#access">11 · Getting your own OIC</a><a href="#tour">12 · Console tour</a>
-    <a href="#design">13 · The Design menu</a><a href="#observe">14 · Observability &amp; Settings</a><a href="#phases">15 · How Phases 1–4 fit in</a><a href="#glossary">16 · Words you learned</a>
-    <a href="#quiz">17 · Self-check</a>
+    <a href="#design">13 · The Design menu</a><a href="#observe">14 · Observability &amp; Settings</a><a href="#lab">15 · Lab: tour your own OIC</a><a href="#phases">16 · How Phases 1–4 fit in</a>
+    <a href="#glossary">17 · Words you learned</a><a href="#quiz">18 · Self-check</a>
   </nav>
 </header>
 
@@ -431,24 +431,48 @@ header.top{position:relative}
 
 <!-- 11 -->
 <section class="ch" id="access">
-  <div class="ch-head"><h2><span class="num">11</span>Getting your own OIC</h2><label class="got"><input type="checkbox" id="got-access"> Got it</label></div>
-  <p>You can read and understand everything in Phase 6 without an instance. But to <b>build</b>, you need one. Here are the realistic options.</p>
+  <div class="ch-head"><h2><span class="num">11</span>Getting your own OIC, step by step</h2><label class="got"><input type="checkbox" id="got-access"> Got it</label></div>
+  <p>You can read and understand Phase 6 without an instance, but to <b>build</b> you need one. Here are the realistic options.</p>
   <div class="tbl"><table>
     <tr><th style="width:26%">Option</th><th style="width:46%">How</th><th style="width:28%">Good to know</th></tr>
     <tr><td><b>Your company’s DEV instance</b></td><td>Ask your manager or OIC admin for a user with the ServiceDeveloper role</td><td>Best option if you’re already on a project</td></tr>
-    <tr><td><b>Oracle Cloud free trial</b></td><td>Sign up at oracle.com/cloud/free, then create an Integration instance (steps below)</td><td>The trial gives time-limited credits; OIC is <b>not</b> in the “Always Free” list, so it stops when credits or the trial end</td></tr>
-    <tr><td><b>Oracle LiveLabs</b></td><td>Search “Oracle Integration” on Oracle LiveLabs for guided workshops</td><td>Some workshops can run in a temporary sandbox; availability changes</td></tr>
+    <tr><td><b>Oracle Cloud free trial</b></td><td>Sign up at oracle.com/cloud/free, then create an Integration instance (steps below)</td><td>Usually 30 days of credits. OIC is <b>not</b> in the “Always Free” list, so the instance stops when the trial ends</td></tr>
+    <tr><td><b>Oracle LiveLabs</b></td><td>Search “Oracle Integration” on Oracle LiveLabs for guided workshops</td><td>Some workshops run in a temporary sandbox; availability changes</td></tr>
   </table></div>
-  <h3>Creating an instance in a trial account</h3>
+
+  <div class="sticky l"><strong>Two different websites — don’t mix them up.</strong> The <b>Oracle Cloud Console</b> shows a “<b>Cloud</b>” logo and menus like Compute, Storage and Developer Services: it’s where you <b>create, start and stop</b> the instance. <b>OIC itself</b> shows the <b>ORACLE</b> logo and your instance name, like <code>learn-oic-… (Dev)</code>: it’s where you <b>build</b>. Each has its own ☰ menu.</div>
+
+  <h3>Part A · Make a compartment (a folder for your work)</h3>
   <ol class="path">
-    <li><span class="dot">1</span><div><b>Open the Oracle Cloud Console</b>Sign in, and choose your region (top bar) — for example India West (Mumbai).</div></li>
-    <li><span class="dot">2</span><div><b>Find Integration</b>Open the ☰ menu → <b>Developer Services</b> → under Application Integration, click <b>Integration</b>.</div></li>
-    <li><span class="dot">3</span><div><b>Pick a compartment</b>Use your own compartment, not <code>root</code>. Create one first if you don’t have it (Identity → Compartments).</div></li>
-    <li><span class="dot">4</span><div><b>Create instance</b>Click <b>Create instance</b> and fill in: <b>Name</b> (e.g. <code>learn-oic</code>, it becomes part of the URL), <b>Edition</b> Standard (or Enterprise to see everything), <b>Shape</b> Development, <b>License type</b> “Subscribe to a new Oracle Integration license”, <b>Message packs</b> 1.</div></li>
-    <li><span class="dot">5</span><div><b>Wait</b>Click <b>Create</b>. After some minutes the <b>State</b> becomes <b>Active</b>.</div></li>
-    <li><span class="dot">6</span><div><b>Open it</b>Click the instance name, then <b>Service console</b>. OIC opens in a new tab. Bookmark it.</div></li>
+    <li><span class="dot">1</span><div><b>Sign in to the Cloud Console</b>Open <code>cloud.oracle.com</code> and sign in. Check the region at the top right, for example <b>India West (Mumbai)</b>. Remember it: your instance only appears in the region where you create it.<br>✓ <b>You’ll see:</b> the “Cloud” logo, and a Free Trial banner if you’re on a trial.</div></li>
+    <li><span class="dot">2</span><div><b>Open Compartments</b>Click <b>☰</b> → <b>Identity &amp; Security</b> → under Identity, <b>Compartments</b>. (Or type <code>compartments</code> in the top search box.)<br>✓ <b>You’ll see:</b> a list with your root compartment, named after your account, e.g. <code>Prabir_Kumar (root)</code>.</div></li>
+    <li><span class="dot">3</span><div><b>Create one</b>Click <b>Create Compartment</b>. Name: <code>oic-learning</code>. Description: <code>My OIC practice</code>. Parent: your <b>(root)</b>. Click <b>Create Compartment</b>.<br>✓ <b>You’ll see:</b> <code>oic-learning</code> in the list (it can take a minute; refresh if needed).</div></li>
   </ol>
-  <div class="sticky"><strong>Save your credits.</strong> A running instance uses credits even when you’re not building. In a trial, you can <b>Stop</b> the instance from its OCI page when you finish for the day, and <b>Start</b> it again next time. And keep your trial password safe: the person who created the instance is its first administrator.</div>
+
+  <h3>Part B · Create the OIC instance</h3>
+  <ol class="path">
+    <li><span class="dot">4</span><div><b>Go to Integration</b>☰ → <b>Developer Services</b> → under Application Integration, <b>Integration</b>.<br>✓ <b>You’ll see:</b> a page called <b>Integration instances</b>, with “Applied filters: Compartment …(root)” and a <b>Create instance</b> button.</div></li>
+    <li><span class="dot">5</span><div><b>Switch to your compartment</b>Click the <b>Compartment</b> filter chip and choose <code>oic-learning</code>.</div></li>
+    <li><span class="dot">6</span><div><b>Fill in the form</b>Click <b>Create instance</b>:
+      <div class="tbl"><table>
+        <tr><th style="width:36%">Field</th><th style="width:64%">Value · why</th></tr>
+        <tr><td>Name</td><td><code>learn-oic</code> · becomes part of the web address</td></tr>
+        <tr><td>Version</td><td>Oracle Integration 3 (the default)</td></tr>
+        <tr><td>Edition</td><td><b>Standard</b> · enough for Phase 6 (Enterprise shows extra features)</td></tr>
+        <tr><td>Shape</td><td><b>Development</b> · cheaper, meant for learning and testing</td></tr>
+        <tr><td>License type</td><td>Subscribe to a new Oracle Integration license</td></tr>
+        <tr><td>Message packs</td><td><b>1</b></td></tr>
+      </table></div></div></li>
+    <li><span class="dot">7</span><div><b>Create and wait</b>Click <b>Create</b>. Wait several minutes, refreshing now and then.<br>✓ <b>You’ll see:</b> the instance in the list with <b>State: Active</b>.</div></li>
+  </ol>
+
+  <h3>Part C · Open OIC and bookmark it</h3>
+  <ol class="path">
+    <li><span class="dot">8</span><div><b>Open the instance page</b>Click <code>learn-oic</code> in the list.</div></li>
+    <li><span class="dot">9</span><div><b>Open OIC</b>Click <b>Service console</b>. OIC opens in a new tab. (The same page shows the <b>Service console URL</b> if you want to copy it.)<br>✓ <b>You’ll see:</b> the ORACLE logo, your instance name with <b>(Dev)</b>, and “<b>Ready to get started?</b>”.</div></li>
+    <li><span class="dot">10</span><div><b>Bookmark this tab</b>From now on, open OIC from the bookmark. The address looks like <code>https://learn-oic-…-bo.integration.ap-mumbai-1.ocp.oraclecloud.com/ic/home</code>.</div></li>
+  </ol>
+  <div class="sticky"><strong>Save your credits.</strong> A running instance uses trial credits even when you’re not building. When you finish for the day, open the instance page in the Cloud Console and click <b>Stop</b>; click <b>Start</b> next time (allow a few minutes). When the trial ends, the instance stops for good: export anything you want to keep (Part 6.5) before then.</div>
 </section>
 
 <!-- 12 -->
@@ -554,8 +578,27 @@ header.top{position:relative}
 </section>
 
 <!-- 15 -->
+<section class="ch" id="lab">
+  <div class="ch-head"><h2><span class="num">15</span>Lab: tour your own OIC</h2><label class="got"><input type="checkbox" id="got-lab"> Got it</label></div>
+  <p>Now see everything from chapters 12–14 with your own eyes. You won’t create anything yet; just look, and tick each step. About 15 minutes.</p>
+  <ol class="path">
+    <li><span class="dot">1</span><div><b>Open OIC</b>Use your bookmark.<br>✓ <b>You’ll see:</b> “Ready to get started?” and three buttons: <b>Guide me</b>, <b>I’ll build my own project</b>, <b>Browse solutions</b>.</div></li>
+    <li><span class="dot">2</span><div><b>Read the tiles</b>Find <b>Error Rate</b> (0%), <b>Integrations</b> (“0 of 800 allowed”: active integrations out of your limit) and <b>Emails</b> (“0 of 100”: notification emails used).<br>Why: these three numbers are the health of your instance at a glance.</div></li>
+    <li><span class="dot">3</span><div><b>Open the menu</b>Click <b>☰</b> next to the ORACLE logo.<br>✓ <b>You’ll see:</b> Home, Projects, Design, Observability, Settings.<br>✗ If you see Compute, Storage, Networking…, you’re in the Cloud Console tab, not OIC.</div></li>
+    <li><span class="dot">4</span><div><b>Projects</b>Click <b>Projects</b>.<br>✓ <b>You’ll see:</b> an empty list and an <b>Add</b> button. Projects are folders for your work (Part 6.2).</div></li>
+    <li><span class="dot">5</span><div><b>Design</b>☰ → <b>Design</b>. A submenu opens: <b>Integrations, Connections, Events, Lookups, Libraries, Packages, Agents, Adapters</b>. Click <b>Connections</b>.<br>✓ <b>You’ll see:</b> “0 connections”, columns Name · Type · Usage · Last updated · Status, and a <b>Create</b> button.</div></li>
+    <li><span class="dot">6</span><div><b>Adapters</b>In the Design submenu, click <b>Adapters</b>. Search <code>REST</code>, then <code>FTP</code>, then <code>ERP</code>.<br>✓ <b>You’ll see:</b> one card per adapter, each showing whether it can be a trigger, an invoke, or both.<br>Why: this is the list of “plugs” OIC already has (Part 6.2).</div></li>
+    <li><span class="dot">7</span><div><b>Agents</b>Click <b>Agents</b>.<br>✓ <b>You’ll see:</b> an empty list and an option to create an agent group and download the agent installer. You won’t need it until a system lives inside a company network.</div></li>
+    <li><span class="dot">8</span><div><b>Back to the main menu</b>Click the <b>‹</b> arrow next to “Design”.</div></li>
+    <li><span class="dot">9</span><div><b>Observability</b>Open <b>Observability</b> and click through <b>Dashboards</b>, <b>Integrations</b>, <b>Instances</b>, <b>Errors</b>.<br>✓ <b>You’ll see:</b> empty pages: nothing has run yet. After Part 6.3, your runs appear in <b>Instances</b>.</div></li>
+    <li><span class="dot">10</span><div><b>Settings (look only)</b>Open <b>Settings</b> and find <b>Certificates</b> and <b>Notifications</b>. Don’t change anything.</div></li>
+  </ol>
+  <div class="sticky l"><strong>Checkpoint.</strong> You can now open OIC, tell it apart from the Cloud Console, and find Projects, Connections, Adapters, Agents, Instances and Errors without searching. Next, in Part 6.2, you create your first project and connections.</div>
+</section>
+
+<!-- 16 -->
 <section class="ch" id="phases">
-  <div class="ch-head"><h2><span class="num">15</span>How Phases 1–4 fit into OIC</h2><label class="got"><input type="checkbox" id="got-phases"> Got it</label></div>
+  <div class="ch-head"><h2><span class="num">16</span>How Phases 1–4 fit into OIC</h2><label class="got"><input type="checkbox" id="got-phases"> Got it</label></div>
   <p>Everything you learned before was preparation for this tool. Here’s exactly where each phase shows up on OIC’s screens.</p>
   <div class="tbl"><table>
     <tr><th style="width:24%">You learned</th><th style="width:76%">You’ll use it in OIC when…</th></tr>
@@ -567,9 +610,9 @@ header.top{position:relative}
   <p>That’s why people who skip the basics struggle in OIC: the clicking is easy, but understanding what you’re clicking needs Phases 1–4.</p>
 </section>
 
-<!-- 16 -->
+<!-- 17 -->
 <section class="ch" id="glossary">
-  <div class="ch-head"><h2><span class="num">16</span>Words you learned</h2><label class="got"><input type="checkbox" id="got-glossary"> Got it</label></div>
+  <div class="ch-head"><h2><span class="num">17</span>Words you learned</h2><label class="got"><input type="checkbox" id="got-glossary"> Got it</label></div>
   <div class="tbl"><table>
     <tr><th style="width:24%">Word</th><th style="width:76%">Meaning in one line</th></tr>
     <tr><td><b>Integration</b> (the idea)</td><td>Apps passing data to each other automatically</td></tr>
@@ -590,9 +633,9 @@ header.top{position:relative}
   </table></div>
 </section>
 
-<!-- 17 -->
+<!-- 18 -->
 <section class="ch" id="quiz">
-  <div class="ch-head"><h2><span class="num">17</span>Self-check</h2><label class="got"><input type="checkbox" id="got-quiz"> Got it</label></div>
+  <div class="ch-head"><h2><span class="num">18</span>Self-check</h2><label class="got"><input type="checkbox" id="got-quiz"> Got it</label></div>
   <p>Answer in your head first, then tap to check.</p>
   <div>
     <details><summary>1. In one line, what problem does OIC solve?</summary><p>It makes applications pass data to each other automatically, instead of people copying it or every app being wired to every other app.</p></details>

@@ -216,7 +216,7 @@
       "phase": 6,
       "part": 1,
       "title": "6.1 · What is OIC?",
-      "summary": "Why companies need integration, point-to-point vs a hub, the 8 core OIC words, one integration step by step, where OIC lives in Oracle Cloud, editions, roles, getting your own instance, and a full console tour.",
+      "summary": "Why companies need integration, the 8 core OIC words, one integration step by step, where OIC lives in Oracle Cloud, roles, getting your own instance step by step (compartment, instance, Service console), and a hands-on tour lab of every screen.",
       "topics": [
         "Integration",
         "iPaaS",
@@ -229,7 +229,7 @@
         "Observability"
       ],
       "date": "2026-10-19",
-      "readMinutes": 40,
+      "readMinutes": 50,
       "video": "",
       "status": "published"
     },
